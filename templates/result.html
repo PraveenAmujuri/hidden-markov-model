@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMM Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ── LEFT PANEL ─────────────────────────────────── -->
+    <div class="left-panel">
+        <div class="panel-bg"></div>
+        <div class="panel-content">
+
+            <div class="panel-tag">Prediction Result</div>
+
+            <div class="panel-quote">
+                <h2>The Hidden<br>States Revealed</h2>
+                <p>The Viterbi algorithm has decoded the most probable sequence of hidden states from your observations.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── RIGHT PANEL ────────────────────────────────── -->
+    <div class="right-panel">
+        <div class="form-box">
+
+            <h1 class="form-title">Result</h1>
+            <p class="form-sub">Model trained and prediction complete.</p>
+
+            <div class="result-box">
+
+                <!-- Observations -->
+                <div class="result-item">
+                    <span class="label">Observations</span>
+                    <div class="value">
+                        {% for o in observations %}
+                            <span class="badge">{{ o }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Probability -->
+                <div class="result-item">
+                    <span class="label">Sequence Probability</span>
+                    <div class="value">
+                        <span class="prob-value">{{ "%.6f"|format(probability) }}</span>
+                    </div>
+                </div>
+
+                <!-- Predicted States -->
+                <div class="result-item">
+                    <span class="label">Predicted Hidden States</span>
+                    <div class="value">
+                        {% for s in states %}
+                            <span class="badge gold">{{ s }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="/" class="back-link">Try another sequence</a>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

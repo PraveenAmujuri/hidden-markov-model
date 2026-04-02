@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMM Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ── LEFT PANEL ─────────────────────────────────── -->
+    <div class="left-panel">
+        <div class="panel-bg"></div>
+        <div class="panel-content">
+
+            <div class="panel-tag">Hidden Markov Model</div>
+
+            <div class="panel-quote">
+                <h2>Predict What<br>Lies Beneath</h2>
+                <p>Hidden states reveal themselves through the patterns of what we observe. Enter a sequence and let the model decode the invisible.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── RIGHT PANEL ────────────────────────────────── -->
+    <div class="right-panel">
+        <div class="form-box">
+
+            <h1 class="form-title">Run Prediction</h1>
+            <p class="form-sub">Enter an observation sequence to predict the most likely hidden states.</p>
+
+            <form action="/predict" method="post">
+
+                <div class="field">
+                    <label>Observation Sequence</label>
+                    <input
+                        type="text"
+                        name="sequence"
+                        placeholder="0 1 2 1 0"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="field" style="margin-bottom: 6px;">
+                    <label style="margin-bottom: 10px; display:block;">Symbol Key</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <span class="badge">0 = Walk</span>
+                        <span class="badge">1 = Shop</span>
+                        <span class="badge">2 = Clean</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 28px;">
+                    Predict Hidden States
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
